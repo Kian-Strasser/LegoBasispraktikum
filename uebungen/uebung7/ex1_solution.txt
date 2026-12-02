@@ -1,0 +1,53 @@
+################################################################################
+# SETUP: RUECKWAERTSFAHRT + Ultraschallsensor-SENSOR RECHTS (IN FAHRTRICHTUNG) #
+################################################################################
+(Montage am Roboter hinten-links = in Rueckwaertsfahrt vorne-rechts, mindestens 6-8 cm hoch wegen Totzone)
+
+
+TEILAUFGABE 1. Beginn der Bruecke finden und den Roboter ausrichten.
+    ==> Rueckwaerts auf die Rampe zufahren (Gyro haelt die Spur)
+    ==> Nach unten gerichteter Ultraschallsensor (rechts) erkennt Uebergang 
+        zwischen Rampe (~8 cm) und rechtem Abhang (> 14 cm)
+    ==> Sollwert fuer die Kanten-PD-Regelung festlegen
+
+
+TEILAUFGABE 2. Die Rampe hochfahren. Verbesserungsmoeglichkeiten am Roboter.
+    ==> PD-Regelung an der rechten Abhangkante mit Clamping (Messwerte auf 
+        max. ~14 cm begrenzen, damit wachsende Hoehe den Regler nicht verfaelscht)
+       (- Gyro als Unterstuetzung zur Daempfung von Schwingungen)
+    ==> Konstruktions-Verbesserungen:
+        - Vorteil Rueckwaertsfahrt: Schwerer EV3-Brick liegt jetzt bergauf 
+          (vorne in Fahrtrichtung) --> Schwerpunkt ideal gegen Umkippen
+        - Genuegend Bodenfreiheit am Chassis, damit nichts am Rampenknick aufsetzt
+        - Griffige Reifen, moderate Geschwindigkeit
+
+
+TEILAUFGABE 3. Das Ende der Rampe erkennen und drehen.
+    ==> In Fahrtrichtung vorne-rechts sitzender Sensor haengt ueber vorderer 
+        Kante --> Abstand springt schlagartig hoch (> 15 cm) --> Sofort stoppen
+    ==> Kurzes Stueck in Normalrichtung (vorwaerts) zuruecksetzen fuer Platz
+    ==> Um 90° auf die Bruecke drehen (Gyro-Winkel nutzen, nicht neu kalibrieren) 
+        und rechte Abhangkante wiederfinden
+
+
+TEILAUFGABE 4. Die Bruecke ueberfahren.
+    ==> Konstante Fallhoehe auf der Bruecke
+    ==> PD-Regelung entlang der rechten Brueckenkante (mit Clamping)
+       (- Gyro zusaetzlich zum Stabilisieren der Fahrtrichtung)
+
+
+TEILAUFGABE 5. Das Ende der Bruecke erkennen, drehen und die Rampe herunterfahren.
+    ==> Ende erkennen: Sensor ragt ueber vordere Kante --> Abstand > 15 cm --> Stopp
+    ==> Drehen: Kurz in Normalrichtung zuruecksetzen, um 90° Richtung 
+        Abfahrtsrampe drehen (mit Gyro) und rechte Kante wiederfinden
+    ==> Herunterfahren: Langsam + Bremsmodus (Brake), PD-Regelung an der 
+        rechten Kante (+ Clamping) mit Gyro-Unterstuetzung
+
+
+TEILAUFGABE 6. Moeglichkeiten zur Abgrunderkennung (Teilaufgaben 1–5).
+    - Ultraschallsensor (nach unten): Misst Fallhoehe; lichtunabhaengig, braucht 
+      aber >= 6-8 cm Abstand (Totzone) und Clamping fuer PD-Regelung
+    - Farb-/Lichtsensor (nach unten, Reflexion): Sehr kleiner Messpunkt und 
+      schnell (ideal fuer Kanten-PD), aber empfindlich gegen Fremdlicht/Linien
+    - Infrarotsensor (Abstand): Schnelle optische Distanzmessung, aber 
+      abhaengig von der Bodenreflexion

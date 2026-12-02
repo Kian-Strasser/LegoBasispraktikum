@@ -1,0 +1,52 @@
+#################################################
+# STARTPUNKT: BLAUE LINIE ZUM SEKTOR 'ZYLINDER' #
+#################################################
+
+
+
+SCHRITT 1: GERADEAUS FAHREN ZUR FRONTALEN WAND
+    - Nutze Ultraschallsensor (auf der linken Seite des Roboters) um mit der Abstandsmessung zu der linken Wand geradeaus zu fahren
+    - Nutze PD-Regelung fuer Ultraschallsensor
+   (- Nutze zusaetzlich den Gyro als Unterstuetzung)
+
+SCHRITT 2: FRONTALE WAND ERREICHEN
+   (- ALTERNATIVE:  Nutze den Beruehrungssensor um zu pruefen, ob die frontale Wand bereits erreicht wurde)
+    - Distanz von blauer Linie bis kurz vor frontalen Wand ausmessen und als zu fahrende Strecke hardcoden --> Beruehrungssensor kann als Fallback genutzt werden, sollte man zu weit fahren
+
+SCHRITT 3: AN DER FRONTALEN WAND DREHEN ==> AUSRICHTUNG ZU DER DOSE
+    - Um 90° nach rechts drehen
+    - Nutze genau diese frontale Wand als neue zu pd-regelnde Wand, um auf den passenden Abstand (frontale Wand zu Dosenhoehe) zu kommen
+
+SCHRITT 4: ZUR DOSE FAHREN
+    - Nutze den gemessenen Abstand zur frontalen Wand mit dem Ultraschallsensor um auf der exakten Hoehe geradeaus zur Dose zu fahren
+   (- Nutze zusaetzlich den Gyro als Unterstuetzung)
+
+SCHRITT 5: DOSE GREIFEN
+    - Fuehre `Schritt 4` solange aus, bis der Beruehrungssensor an der Dose anliegt
+    - Stoppe die Vorwaertsbewegung
+    - Schliesse mit dem Greifarm die Dose
+
+SCHRITT 6: MARKIERTEN BEREICH FINDEN
+    - Nutze aus, dass die Dose an einer festen Position immer ist, wodurch man den Drehwinkel ausmessen kann, um sich zu der markierten Box direkt auszurichten
+    - Drehe entsprechend hardcoded, um sich zu dieser markierten Bos auszurichten
+    - !!! FAHRE AB HIER RUECKWAERTS WEITER, SODASS MAN IM NAECHSTEN SEKTOR DIE BRUECKE LEICHTER UEBERWINDEN KANN !!!
+ 
+SCHRITT 7: MARKIERTEN BEREICH EINFAHREN
+    - Nutze den Gyro, um gerade zu der markierten Box zu fahren
+    - Nutze den Lichtsensor, um zu pruefen, ob man die markierte Box erreicht
+
+SCHRITT 8: BOX ABLEGEN
+    - Wenn Lichtsensor die Markierung findet, kann die Box losgelassen werden, nachdem man noch ein wenig (hardcodiert) einfahert 
+    (ACHTUNG: Sollte man unguenstig an einer Ecke schraeg sein, so wuerde man die Dose nicht in der Markierung absetzen - das sollte aber mit dem Gyro praeventiert werden)
+
+SCHRITT 9: ZUM NEUEM SEKTOR AUSRICHTEN
+    - Nutze Wand, um sich fuer das Einfahren in den naechsten Sektor auszurichten
+
+SCHRITT 10: IN DEN NEUEN SEKTOR EINFAHREN
+    - Nutze Ultraschallsensor und Gyro, um gerade korrekt ausgerichtet in den naechsten Sektor einzufahren
+
+
+
+##############################################
+# ENDPUNKT: BLAUE LINIE ZUM SEKTOR 'BRUECKE' #
+##############################################
