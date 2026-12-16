@@ -1,0 +1,47 @@
+################################################################################
+# SETUP: FARBFLAECHENSUCHE + ULTRASCHALLSENSOR + FARBSENSOR + GYRO                #
+################################################################################
+(Ultraschallsensor zur seitlichen Abstandsmessung, Farbsensor nach unten gerichtet)
+
+
+TEILAUFGABE 1. Den Raum betreten und den Roboter ausrichten.
+    ==> Von der Bruecke in den geschlossenen Raum fahren
+    ==> Roboter parallel zur Seitenwand ausrichten (Gyro-Winkel als Referenz)
+    ==> Abstand zur Wand messen und Sollwert fuer die PD-Regelung festlegen
+    ==> Status fuer beide Farbfelder initialisieren (Rot = False, Schwarz = False)
+
+
+TEILAUFGABE 2. Den Raum systematisch abfahren.
+    ==> Engmaschiges Abfahren des Raumes in parallelen Bahnen (Schlangenlinien)
+    ==> An der Wand entlangfahren mittels PD-Regelung des Wandabstands
+       (- Gyro zur Stabilisierung der Fahrtrichtung auf den Suchbahnen)
+    ==> Farbsensor waehrend der gesamten Fahrt kontinuierlich auslesen
+    ==> Bahnabstand so waehlen, dass kein Farbfeld zwischen zwei Bahnen
+        uebersehen werden kann
+
+
+TEILAUFGABE 3. Das Ende einer Suchbahn erkennen und wenden.
+    ==> Ende der Suchbahn (gegenueberliegende Wand) erkennen:
+        - Hardcoding: Fahrstrecke bis zur Wand fest vorgeben
+        - Alternativ: Tastsensor vorne am Roboter erkennt Wandkontakt
+          --> Sofort stoppen und bei Bedarf kurz zuruecksetzen
+    ==> Beim Hardcoding rechtzeitig vor der Wand stoppen
+    ==> Um 90° in Richtung der naechsten Suchbahn drehen (mit Gyro)
+    ==> Um einen festgelegten Bahnabstand seitlich versetzt weiterfahren
+    ==> Erneut um 90° in dieselbe Richtung drehen --> Fahrtrichtung umgekehrt
+    ==> Naechste Suchbahn abfahren (Wenderichtung am Bahnende abwechseln)
+       (- Gyro statt drivebase.angle(): Winkelbestimmung ueber die Raeder
+          wurde mit jeder Kurve ungenauer)
+
+
+TEILAUFGABE 4. Das rote und schwarze Farbfeld erkennen
+    ==> Farbsensor erkennt Rot oder Schwarz --> entsprechend ein oder
+        zweimal piepen je nach erkannter Farbe
+    ==> Suchfahrt fortsetzen, solange mindestens ein Farbfeld fehlt
+
+
+TEILAUFGABE 5. Die Suche beenden.
+    ==> TEILAUFGABE 2-4 wiederholen, bis beide Farbfelder gefunden wurden
+    ==> Rot = True UND Schwarz = True --> Roboter stoppen (Brake)
+    ==> Falls der gesamte Raum abgefahren wurde und ein Feld fehlt:
+        Suche kontrolliert beenden bzw. Suchbahnen enger abfahren
